@@ -27,24 +27,6 @@ queue = st.session_state.queue
 
 st.divider()
 
-# Dashboard
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    st.metric("Waiting", len(queue))
-
-with col2:
-    current = st.session_state.current_serving
-    st.metric(
-        "Now Serving",
-        current["token"] if current else "None"
-    )
-
-with col3:
-    st.metric("Completed", st.session_state.completed)
-
-st.divider()
-
 # Register customer
 st.subheader("➕ Register Customer")
 
@@ -100,6 +82,24 @@ else:
 
 st.divider()
 
+# Dashboard
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.metric("Waiting", len(queue))
+
+with col2:
+    current = st.session_state.current_serving
+    st.metric(
+        "Now Serving",
+        current["token"] if current else "None"
+    )
+
+with col3:
+    st.metric("Completed", st.session_state.completed)
+
+st.divider()
+
 # Waiting queue
 st.subheader("📋 Waiting Queue")
 
@@ -116,7 +116,7 @@ st.divider()
 
 # Clear waiting queue
 if st.button("🗑️ Clear Waiting Queue"):
-    st.session_state.queue = []
+    st.session_state.queue.clear()
     st.success("Waiting queue cleared!")
 
 # Reset entire system
