@@ -116,7 +116,7 @@ st.divider()
 
 # Clear waiting queue
 if st.button("🗑️ Clear Waiting Queue"):
-    st.session_state.queue.clear()
+    st.session_state.queue.clear
     st.success("Waiting queue cleared!")
 
 # Reset entire system
@@ -128,4 +128,3 @@ if st.button("🔄 Reset Entire System"):
 
     st.success("System reset successfully!")
     st.rerun()
-    
