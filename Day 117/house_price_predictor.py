@@ -23,3 +23,45 @@ print(data.info())
 # Statistical summary
 print("\nStatistical Summary:")
 print(data.describe())
+
+# Separate features and target
+X = data[["area", "bedrooms", "bathrooms"]]
+y = data["price"]
+
+print("\nFeatures:")
+print(X.head())
+
+print("\nTarget:")
+print(y.head())
+
+
+# Split dataset into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Display dataset sizes
+print("\nDataset Split:")
+print("Training features:", X_train.shape)
+print("Testing features:", X_test.shape)
+print("Training target:", y_train.shape)
+print("Testing target:", y_test.shape)
+
+
+# Create Linear Regression model
+model = LinearRegression()
+
+# Train the model
+model.fit(X_train, y_train)
+
+print("\nModel Training Completed!")
+
+# Display model parameters
+print("\nModel Coefficients:")
+print(model.coef_)
+
+print("\nModel Intercept:")
+print(model.intercept_)
