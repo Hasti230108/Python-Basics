@@ -65,3 +65,26 @@ print(model.coef_)
 
 print("\nModel Intercept:")
 print(model.intercept_)
+
+# Make predictions on test data
+y_pred = model.predict(X_test)
+
+# Compare actual and predicted prices
+comparison = pd.DataFrame({
+    "Actual Price": y_test.values,
+    "Predicted Price": y_pred
+})
+
+print("\nActual vs Predicted Prices:")
+print(comparison)
+
+
+# Model Evaluation
+mae = mean_absolute_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print("\nModel Evaluation:")
+print("-----------------")
+
+print(f"Mean Absolute Error: Rs. {mae:,.2f}")
+print(f"R2 Score: {r2:.4f}")
