@@ -88,3 +88,42 @@ print("-----------------")
 
 print(f"Mean Absolute Error: Rs. {mae:,.2f}")
 print(f"R2 Score: {r2:.4f}")
+
+
+# Visualization: Actual vs Predicted Prices
+plt.figure(figsize=(8, 5))
+plt.scatter(y_test, y_pred, label="Predictions")
+
+plt.plot(
+    [y_test.min(), y_test.max()],
+    [y_test.min(), y_test.max()],
+    linestyle="--",
+    label="Perfect Prediction"
+)
+
+plt.xlabel("Actual House Price (Rs.)")
+plt.ylabel("Predicted House Price (Rs.)")
+plt.title("Actual vs Predicted House Prices")
+
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+
+
+# Visualization: Area vs House Price
+plt.figure(figsize=(8, 5))
+plt.scatter(
+    data["area"],
+    data["price"],
+    label="House Data"
+)
+
+plt.xlabel("Area (sq. ft.)")
+plt.ylabel("House Price (Rs.)")
+plt.title("House Area vs House Price")
+
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
