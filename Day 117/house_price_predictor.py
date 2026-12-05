@@ -8,6 +8,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score
 
+import joblib
+
 # Load dataset
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "house_data.csv"
@@ -127,3 +129,10 @@ plt.legend()
 plt.grid(True)
 plt.tight_layout()
 plt.show()
+
+# Save trained model
+MODEL_PATH = BASE_DIR / "house_price_model.pkl"
+
+joblib.dump(model, MODEL_PATH)
+
+print("\nModel saved successfully!")
