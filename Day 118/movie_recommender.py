@@ -1,0 +1,29 @@
+import pandas as pd
+import numpy as np
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+from pathlib import Path
+
+# Locate dataset
+BASE_DIR = Path(__file__).resolve().parent
+DATA_PATH = BASE_DIR / "data" / "movies.csv"
+
+# Load dataset
+movies = pd.read_csv(DATA_PATH)
+
+# Display first records
+print("Movie Dataset:")
+print(movies.head())
+
+# Dataset information
+print("\nDataset Information:")
+print(movies.info())
+
+# Dataset summary
+print("\nDataset Shape:")
+print(movies.shape)
+
+print("\nMissing Values:")
+print(movies.isnull().sum())
