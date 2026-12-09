@@ -56,3 +56,28 @@ print(tfidf_matrix.shape)
 
 print("\nNumber of Unique Words:")
 print(len(tfidf.get_feature_names_out()))
+
+# Calculate Cosine Similarity
+
+similarity_matrix = cosine_similarity(tfidf_matrix)
+
+print("\nSimilarity Matrix Shape:")
+print(similarity_matrix.shape)
+
+# Display similarity scores for the first movie
+print("\nSimilarity Scores for Interstellar:")
+print(similarity_matrix[0])
+
+# Display movie titles alongside scores
+similarity_scores = list(enumerate(similarity_matrix[0]))
+
+similarity_scores = sorted(
+    similarity_scores,
+    key=lambda x: x[1],
+    reverse=True
+)
+
+print("\nMovies Similar to Interstellar:")
+
+for index, score in similarity_scores[1:6]:
+    print(f"{movies.iloc[index]['title']}: {score:.4f}")
