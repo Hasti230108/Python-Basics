@@ -81,3 +81,37 @@ print("\nMovies Similar to Interstellar:")
 
 for index, score in similarity_scores[1:6]:
     print(f"{movies.iloc[index]['title']}: {score:.4f}")
+
+# Recommendation Function
+
+def recommend_movies(movie_title, number_of_recommendations=5):
+
+    if movie_title not in movies["title"].values:
+        print("Movie not found in dataset.")
+        return
+
+    movie_index = movies[movies["title"] == movie_title].index[0]
+
+    similarity_scores = list(
+        enumerate(similarity_matrix[movie_index])
+    )
+
+    similarity_scores = sorted(
+        similarity_scores,
+        key=lambda x: x[1],
+        reverse=True
+    )
+
+    similar_movies = similarity_scores[1:number_of_recommendations + 1]
+
+    print(f"\nMovies recommended for: {movie_title}")
+    print("--------------------------------")
+
+    for index, score in similar_movies:
+        print(f"{movies.iloc[index]['title']} - Similarity: {score:.4f}")
+
+
+# Test Recommendation Function
+
+recommend_movies("Interstellar")
+recommend_movies("Titanic")
